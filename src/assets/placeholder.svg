@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#F3F4F6"/>
+  <g transform="translate(0,0)" fill="#E5E7EB">
+    <rect x="150" y="150" width="900" height="500" rx="16" />
+  </g>
+  <text x="600" y="420" font-family="sans-serif" font-size="28" text-anchor="middle" fill="#9CA3AF">Image not available</text>
+</svg>

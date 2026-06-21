@@ -1,0 +1,33 @@
+import bcrypt from 'bcryptjs';
+import dotenv from 'dotenv';
+import path from 'path';
+import { query } from '../server/db.js';
+
+dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
+dotenv.config();
+
+const args = process.argv.slice(2);
+const email = args[0] || process.env.ADMIN_EMAIL || 'admin@example.com';
+const password = args[1] || process.env.ADMIN_PASSWORD || 'password123';
+const name = args[2] || process.env.ADMIN_NAME || 'Admin';
+
+async function run() {
+  try {
+    const rows = await query('SELECT id, email FROM users WHERE email = ?', [email.toLowerCase()]);
+    const hashed = await bcrypt.hash(password, 10);
+    if (rows && rows.length > 0) {
+      const id = rows[0].id;
+      await query('UPDATE users SET password = ?, role = ? WHERE id = ?', [hashed, 'admin', id]);
+      console.log(`Updated existing user ${email} to admin.`);
+    } else {
+      await query('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)', [name, email.toLowerCase(), hashed, 'admin']);
+      console.log(`Created new admin user ${email}.`);
+    }
+    process.exit(0);
+  } catch (err) {
+    console.error('Failed to create or update admin:', err);
+    process.exit(1);
+  }
+}
+
+run();
